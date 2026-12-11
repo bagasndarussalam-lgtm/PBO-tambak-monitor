@@ -67,3 +67,16 @@ class DataTidakDitemukanException extends TambakException {
   /// Kunci pencarian yang tidak ketemu.
   final String kunci;
 }
+
+/// Tindakan ditolak karena melanggar aturan bisnis.
+class AturanDilanggarException extends TambakException {
+  /// Membuat exception untuk [aturan] yang dilanggar di petak [idPetak].
+  AturanDilanggarException({required this.aturan, required this.idPetak})
+    : super('Aturan dilanggar di petak $idPetak: $aturan');
+
+  /// Aturan bisnis yang dilanggar.
+  final String aturan;
+
+  /// Kode petak tempat pelanggaran terjadi.
+  final String idPetak;
+}
