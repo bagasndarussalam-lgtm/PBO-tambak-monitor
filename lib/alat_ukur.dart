@@ -34,12 +34,18 @@ abstract class AlatUkur {
 
   /// Membaca alat untuk petak [idPetak] dan mengembalikan [Bacaan] valid.
   ///
+  /// Jika [batasWaktu] diberikan dan alat lebih lambat dari itu, hal ini
+  /// dihitung sebagai kegagalan merespons.
+  ///
   /// Melempar [AlatGagalException] jika alat tidak merespons, dan
   /// [BacaanTidakValidException] jika nilainya di luar rentang fisik.
-  Future<Bacaan> baca(String idPetak) async {
+  Future<Bacaan> baca(String idPetak, {Duration? batasWaktu}) async {
     final double nilai;
     try {
-      nilai = await ukur();
+      final pengukuran = ukur();
+      nilai = batasWaktu == null
+          ? await pengukuran
+          : await pengukuran.timeout(batasWaktu);
     } on Exception {
       _gagalBerturut++;
       throw AlatGagalException(idAlat: id, kegagalanBerturut: _gagalBerturut);
