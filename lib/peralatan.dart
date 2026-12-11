@@ -1,11 +1,12 @@
+import 'identitas.dart';
 import 'loggable.dart';
 
 /// Induk semua peralatan penanganan air tambak.
-abstract class Peralatan with Loggable {
+abstract class Peralatan with Loggable implements Identitas {
   /// Membuat peralatan dengan pengenal [id] dan [nama].
   Peralatan({required this.id, required this.nama});
 
-  /// Pengenal unik peralatan.
+  @override
   final String id;
 
   /// Nama peralatan.
