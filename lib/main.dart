@@ -2,6 +2,7 @@
 
 import 'aerator.dart';
 import 'alat_ukur.dart';
+import 'jadwal_kalibrasi.dart';
 import 'komoditas.dart';
 import 'laporan_tambak.dart';
 import 'layanan_monitoring.dart';
@@ -50,6 +51,7 @@ Future<void> main() async {
     alatPerPetak: alatPerPetak,
     notifikator: NotifikatorKonsol(),
     batasWaktu: const Duration(milliseconds: 500),
+    jadwalKalibrasi: JadwalKalibrasi(batasBacaan: 2),
   );
 
   var nomor = 0;
