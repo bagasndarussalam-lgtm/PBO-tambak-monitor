@@ -23,12 +23,14 @@ Future<void> main() async {
     aerator: Aerator(id: 'AE1'),
     pompa: Pompa(id: 'PO1'),
   );
+
   final p2 = Petak(
     id: 'P2',
     nama: 'Petak Bandeng B',
     komoditas: Komoditas.bandeng(),
     aerator: Aerator(id: 'AE2'),
   );
+
   final registry = Registry<Petak>()
     ..tambah(p1)
     ..tambah(p2);
@@ -46,20 +48,24 @@ Future<void> main() async {
     ],
   };
 
+  final jadwalKalibrasi = JadwalKalibrasi(batasBacaan: 2);
+
   final layanan = LayananMonitoring(
     registry: registry,
     alatPerPetak: alatPerPetak,
     notifikator: NotifikatorKonsol(),
     batasWaktu: const Duration(milliseconds: 500),
-    jadwalKalibrasi: JadwalKalibrasi(batasBacaan: 2),
+    jadwalKalibrasi: jadwalKalibrasi,
   );
 
   var nomor = 0;
+
   await for (final hasil in layanan.pantau(
     jumlahSiklus: 3,
     jeda: const Duration(milliseconds: 200),
   )) {
     nomor++;
+
     print(
       'Siklus $nomor: ${hasil.berhasil.length} berhasil, '
       '${hasil.gagal.length} gagal',
