@@ -30,11 +30,14 @@ Catatan jujur: hampir seluruh kode proyek ini dibuat dengan bantuan AI. Tegas me
 
 ### A.3 Bayu
 
-| No  | Tanggal | Anggota | Alat AI | Tujuan | Ringkasan prompt | Hasil dipakai di | Keputusan                               | Alasan dan yang dipelajari |
-| :-: | ------- | ------- | ------- | ------ | ---------------- | ---------------- | --------------------------------------- | -------------------------- |
-|  1  | (isi)   | Bayu    | (isi)   | (isi)  | (isi)            | (isi)            | (Dipakai apa adanya / Diubah / Ditolak) | (isi)                      |
+| No | Tanggal | Anggota | Alat AI | Tujuan | Ringkasan prompt | Hasil dipakai di | Keputusan | Alasan dan yang dipelajari |
+|:---:|---|---|---|---|---|---|---|---|
+| 1 | 01-12-2026 | Bayu | ChatGPT | Menentukan bagian pengerjaan project Tambak Monitor | Meminta bantuan terkait pengerjaan bagian Bayu dalam project Tambak Monitor. | `lib/` (berkas spesifik belum ditentukan) | Diubah | Bagian Bayu diarahkan pada alat ukur, peralatan, pengolahan data pengukuran, proses asinkron, dan pengujian. |
+| 2 | 01-12-2026 | Bayu | ChatGPT | Menyiapkan struktur project dan repository | Prompt asli: tidak ada. Percakapan membahas struktur folder project dan GitHub. | `lib/main.dart`, `lib/alat_ukur.dart`, `lib/bacaan.dart`, `lib/exceptions.dart`, `lib/komoditas.dart`, `lib/monitoring_service.dart`, `lib/peralatan.dart`, `lib/petak_tambak.dart`, `lib/sensor_oksigen.dart`, `lib/sensor_ph.dart`, `lib/sensor_suhu.dart`, `uji/uji_project.dart` | Ditolak | Berkas-berkas tersebut tercatat masuk dalam commit project awal. Dipelajari bahwa struktur folder dan berkas perlu disiapkan sebelum project dikirim ke GitHub. Rancangan ini tidak dipakai di repositori akhir karena kelompok memakai rancangan yang lain. |
+| 3 | 01-12-2026 | Bayu | ChatGPT | Menyimpan hasil pekerjaan ke GitHub | Prompt asli: tidak ada pada catatan yang tersedia. Percakapan membahas proses commit dan push project. | Seluruh berkas project `lib/` dan `uji/uji_project.dart` | Ditolak | Commit eccb1a5 berhasil dibuat pada branch branch-bayu, berisi 20 file dengan 776 penambahan baris. Branch dan commit itu tidak ada di repositori akhir kelompok. |
+| 4 | 02-12-2026 | Bayu | ChatGPT | Memastikan project sudah tersimpan di GitHub | Mengirimkan hasil git status untuk memeriksa kondisi repository. | Seluruh project Tambak Monitor | Dipakai apa adanya | Hasil menunjukkan branch branch-bayu sudah sesuai dengan origin/branch-bayu dan working tree bersih. |
 
-Kolom **Keputusan** diisi salah satu: _Dipakai apa adanya_, _Diubah_, atau _Ditolak_.
+Catatan Bayu: Baris 1-4 berasal dari percobaan awal di luar repositori ini, sebelum kelompok memakai rancangan yang sekarang. Branch `branch-bayu`, commit `eccb1a5`, dan berkas seperti `exceptions.dart`, `monitoring_service.dart`, dan `petak_tambak.dart` tidak ada di repositori akhir. Kode di repositori akhir dibuat dengan bantuan Tegas, lalu diketik dan dijalankan oleh Bayu di laptopnya sendiri.
 
 ## B. Kejadian Saran AI Keliru atau Kurang Tepat (minimal 2)
 
