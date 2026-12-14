@@ -24,9 +24,18 @@ Catatan jujur: hampir seluruh kode proyek ini dibuat dengan bantuan AI. Tegas me
 
 ### A.2 Vanes
 
-| No  | Tanggal | Anggota | Alat AI | Tujuan | Ringkasan prompt | Hasil dipakai di | Keputusan                               | Alasan dan yang dipelajari |
-| :-: | ------- | ------- | ------- | ------ | ---------------- | ---------------- | --------------------------------------- | -------------------------- |
-|  1  | (isi)   | Vanes   | (isi)   | (isi)  | (isi)            | (isi)            | (Dipakai apa adanya / Diubah / Ditolak) | (isi)                      |
+| No | Tanggal | Anggota | Alat AI | Tujuan | Ringkasan prompt | Hasil dipakai di | Keputusan | Alasan dan yang dipelajari |
+|:---:|---|---|---|---|---|---|---|---|
+| 1 | 14 Desember 2026 | Vanes | Gemini | Mengatasi error konfigurasi `git config --global` di PowerShell | Mengirimkan log error `git config --global` dengan username akun GitHub (`key does not contain a section`) | tidak ada | Dipakai apa adanya | Perintah `git config` wajib memakai kunci baku (`user.name` dan `user.email`), bukan langsung memasukkan username akun GitHub. |
+| 2 | 14 Desember 2026 | Vanes | Gemini | Mengatasi error versi Dart SDK saat menjalankan `dart pub get` | Mengirimkan log error `dart pub get` karena Dart SDK versi 3.13.1, sedangkan project meminta `^3.14.1` | tidak ada berkas kode (pengaturan Dart SDK di laptop) | Ditolak | Awalnya disarankan menurunkan syarat SDK di `pubspec.yaml`. Kami memilih memperbarui Dart SDK dan menghapus jalur versi lama di PATH, supaya `pubspec.yaml` tetap sama untuk semua anggota. |
+| 3 | 14 Desember 2026 | Vanes | Gemini | Menyinkronkan repository GitHub lokal | Mengirimkan error `git clone` (`already exists`), mengecek `git remote -v`, dan menanyakan solusi untuk teman kelompok dengan error serupa | tidak ada | Dipakai apa adanya | Folder yang sudah terhubung ke `origin` cukup ditarik dengan `git pull`, tidak perlu clone ulang. |
+| 4 | 14 Desember 2026 | Vanes | Gemini | Merancang struktur class induk dan pewarisan (*inheritance*) untuk sistem monitoring tambak | Menanyakan cara membuat class dasar sensor dan petak tambak menggunakan konsep OOP di Dart | `lib/petak.dart`, `lib/sensor.dart` | Ditolak | Menggunakan `abstract class` dan `extends` memudahkan pengelolaan atribut umum tanpa duplikasi kode. Rancangan ini tidak dipakai di repositori akhir karena kelompok memakai rancangan lain. |
+| 5 | 14 Desember 2026 | Vanes | Gemini | Menerapkan *mixin* untuk fitur pencatatan riwayat | Menanyakan cara menambahkan perilaku pencatatan log ke beberapa class berbeda tanpa pewarisan berganda | `lib/mixins/logger_mixin.dart` | Ditolak | `mixin` dengan kata kunci `with` memungkinkan berbagi fungsionalitas lintas class. Di repositori akhir mixin dibuat dengan nama dan isi lain (`lib/loggable.dart`). |
+| 6 | 14 Desember 2026 | Vanes | Gemini | Menyusun menu interaktif berbasis CLI untuk simulasi input data tambak | Menanyakan cara membaca input pengguna di terminal Dart dan menampilkannya ke dalam daftar objek | `bin/main.dart` | Ditolak | `stdin.readLineSync()` perlu disertai null-safety dan `int.tryParse()` agar program tidak crash. Menu interaktif tidak dipakai karena `main` di repositori akhir berupa demonstrasi otomatis. |
+| 7 | 14 Desember 2026 | Vanes | Gemini | Membuat penanganan eksepsi untuk input sensor tidak valid | Menanyakan cara membuat *custom exception* ketika nilai suhu atau pH air melewati batas ekstrem | `lib/exceptions/sensor_exception.dart` | Ditolak | `implements Exception` dan `try-catch` membuat pesan error lebih informatif. Di repositori akhir hierarki exception ada di `lib/tambak_exception.dart`. |
+| 8 | 14 Desember 2026 | Vanes | Gemini | Merapikan dokumentasi struktur folder dan cara menjalankan project | Meminta draf dokumentasi teknis berisi pembagian class OOP dan panduan instalasi | `README.md` | Ditolak | Dokumentasi yang terstruktur memudahkan pembaca memahami arsitektur kode. Draf ini tidak dipakai, README akhir disusun kelompok. |
+
+Catatan Vanes: Baris 4-8 berasal dari percobaan awal dengan Gemini sebelum kelompok memakai rancangan di repositori ini, sehingga berkasnya tidak ada di repositori akhir. Kode di repositori akhir dibuat dengan bantuan Claude lewat Tegas, lalu diketik dan dijalankan oleh Vanes di laptopnya sendiri.              |
 
 ### A.3 Bayu
 
