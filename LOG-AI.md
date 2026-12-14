@@ -1,1 +1,79 @@
+# Log Penggunaan AI — Kelompok Domain B (Monitoring Kualitas Air Tambak)
+
 Anggota: Mohammad Tegas Dwinanda Kurniawan, Vanesya Angelina, Mohammad Bayu Hidayat
+
+Catatan jujur: hampir seluruh kode proyek ini dibuat dengan bantuan AI. Tegas memberi perintah ke Claude dan membagikan hasilnya ke grup WhatsApp. Vanes dan Bayu mengetik kode itu ke laptop masing-masing, menjalankannya, dan mencari penyebab error dengan AI masing-masing. Setiap anggota mengisi catatan untuk pemakaian AI-nya sendiri.
+
+## A. Catatan Penggunaan
+
+### A.1 Tegas (alat AI: Claude)
+
+| No  | Tanggal   | Anggota | Alat AI | Tujuan                                        | Ringkasan prompt                                                                                     | Hasil dipakai di                                                                                                                                                                                                   | Keputusan          | Alasan dan yang dipelajari                                                                                                                                                    |
+| :-: | --------- | ------- | ------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1  | 11 Des    | Tegas   | Claude  | Menyusun rencana pengerjaan                   | Menempelkan ketentuan Domain B, meminta rancangan dan pembagian tugas untuk tiga anggota             | Pembagian bagian: Tegas (fondasi dan alat ukur), Vanes (petak dan peralatan), Bayu (layanan, asinkron, uji)                                                                                                        | Dipakai apa adanya | Bagian saling bergantung sehingga dikerjakan berurutan. Kami belajar membaca 13 kebutuhan teknis sebagai daftar periksa.                                                      |
+|  2  | 11 Des    | Tegas   | Claude  | Menyiapkan project                            | Meminta langkah membuat project Dart konsol, VS Code, Git, dan GitHub dari awal                      | `pubspec.yaml`, `.gitignore`, struktur folder, repositori GitHub                                                                                                                                                   | Dipakai apa adanya | Belajar `dart create`, `git init`, `add`, `commit`, `push`, dan pentingnya membuka folder project yang benar di VS Code.                                                      |
+|  3  | 11 Des    | Tegas   | Claude  | Membuat hierarki exception                    | Meminta kelas exception untuk bacaan tidak valid, alat gagal, dan data tidak ditemukan               | `lib/tambak_exception.dart`                                                                                                                                                                                        | Dipakai apa adanya | Belajar beda `Exception` (kegagalan yang diperkirakan) dan `Error` (kesalahan pemrograman), serta exception yang menyimpan data kegagalan.                                    |
+|  4  | 11 Des    | Tegas   | Claude  | Membuat model dasar                           | Meminta kelas komoditas, besaran, dan bacaan                                                         | `lib/komoditas.dart`, `lib/besaran.dart`, `lib/bacaan.dart`                                                                                                                                                        | Dipakai apa adanya | Belajar named constructor, field privat dengan setter tervalidasi, enum dengan field, dan `Comparable`. Angka ambang komoditas hanya contoh dari AI (lihat catatan di akhir). |
+|  5  | 11 Des    | Tegas   | Claude  | Membuat alat ukur                             | Meminta kelas abstrak alat ukur, interface kalibrasi, dan tiga sensor                                | `lib/alat_ukur.dart`, `lib/bisa_dikalibrasi.dart`, `lib/sensor_suhu.dart`, `lib/sensor_ph.dart`, `lib/sensor_oksigen.dart`                                                                                         | Dipakai apa adanya | Belajar superclass abstract, `@override`, interface yang hanya dipasang ke sebagian subclass, dan aturan tiga kali gagal berturut-turut.                                      |
+|  6  | 12 Des    | Tegas   | Claude  | Memperbaiki celah alat lambat                 | Pembacaan alat yang kena batas waktu ternyata belum dihitung sebagai kegagalan                       | `lib/alat_ukur.dart`                                                                                                                                                                                               | Dipakai apa adanya | Belajar bahwa `timeout` harus ikut dihitung dalam aturan kegagalan berturut-turut. Lihat Kejadian 3 di Bagian B.                                                              |
+|  7  | 12 Des    | Tegas   | Claude  | Menyesuaikan dengan Modul 11                  | Mengunggah Modul Praktikum 11 dan meminta kode disesuaikan                                           | `analysis_options.yaml`, `uji/uji_project.dart`                                                                                                                                                                    | Diubah             | Versi awal AI memakai aturan lint dan bentuk `periksa()` buatannya sendiri. Kami menggantinya dengan yang ada di modul. Lihat Kejadian 2.                                     |
+|  8  | 12-14 Des | Tegas   | Claude  | Meminta kode bagian Vanes                     | Meminta kode mixin, peralatan, petak, dan registry untuk dibagikan ke grup                           | `lib/loggable.dart`, `lib/identitas.dart`, `lib/peralatan.dart`, `lib/aerator.dart`, `lib/pompa.dart`, `lib/bisa_diatur.dart`, `lib/kondisi_petak.dart`, `lib/petak.dart`, `lib/registry.dart`                     | Dipakai apa adanya | Belajar mixin yang dipakai dua kelas, interface kecil selektif, dan generic dengan batas tipe.                                                                                |
+|  9  | 12-14 Des | Tegas   | Claude  | Meminta kode bagian Bayu                      | Meminta kode notifikator, layanan monitoring, laporan, main, dan berkas uji                          | `lib/notifikator.dart`, `lib/notifikator_konsol.dart`, `lib/notifikator_palsu.dart`, `lib/hasil_pembacaan.dart`, `lib/layanan_monitoring.dart`, `lib/laporan_tambak.dart`, `lib/main.dart`, `uji/uji_project.dart` | Dipakai apa adanya | Belajar `Future.wait`, `timeout`, `Stream` dengan `async*` dan `await for`, serta injeksi dependensi lewat constructor.                                                       |
+| 10  | 14 Des    | Tegas   | Claude  | Menentukan aturan karangan dan fitur khas     | Meminta usulan tiga aturan bisnis dan dua fitur khas, lalu kami memilih memakai usulan itu           | `lib/petak.dart`, `lib/analis_tren.dart`, `lib/jadwal_kalibrasi.dart`, `lib/layanan_monitoring.dart`, `lib/main.dart`                                                                                              | Dipakai apa adanya | Belajar menerjemahkan aturan bisnis ke kode dan menaruhnya di kelas yang tepat.                                                                                               |
+| 11  | 11-14 Des | Tegas   | Claude  | Mencari penyebab error Git, Dart, dan VS Code | Menempelkan pesan error dan screenshot, misalnya `not a git repository`, `push rejected`, versi Dart | Tidak ada berkas kode, hanya perintah terminal                                                                                                                                                                     | Dipakai apa adanya | Belajar membaca pesan error Git, menjalankan perintah di folder yang benar, dan `git pull --rebase`.                                                                          |
+
+### A.2 Vanes
+
+| No  | Tanggal | Anggota | Alat AI | Tujuan | Ringkasan prompt | Hasil dipakai di | Keputusan                               | Alasan dan yang dipelajari |
+| :-: | ------- | ------- | ------- | ------ | ---------------- | ---------------- | --------------------------------------- | -------------------------- |
+|  1  | (isi)   | Vanes   | (isi)   | (isi)  | (isi)            | (isi)            | (Dipakai apa adanya / Diubah / Ditolak) | (isi)                      |
+
+### A.3 Bayu
+
+| No  | Tanggal | Anggota | Alat AI | Tujuan | Ringkasan prompt | Hasil dipakai di | Keputusan                               | Alasan dan yang dipelajari |
+| :-: | ------- | ------- | ------- | ------ | ---------------- | ---------------- | --------------------------------------- | -------------------------- |
+|  1  | (isi)   | Bayu    | (isi)   | (isi)  | (isi)            | (isi)            | (Dipakai apa adanya / Diubah / Ditolak) | (isi)                      |
+
+Kolom **Keputusan** diisi salah satu: _Dipakai apa adanya_, _Diubah_, atau _Ditolak_.
+
+## B. Kejadian Saran AI Keliru atau Kurang Tepat (minimal 2)
+
+### Kejadian 1
+
+- **Apa yang disarankan AI**: mengganti isi method `baca` di `lib/alat_ukur.dart` dengan potongan kode baru.
+- **Mengapa keliru atau kurang tepat**: potongan itu tertempel tidak utuh, sehingga kerangka `try ... on Exception` dan deklarasi `ukur()` hilang. Berkas menjadi rusak dan merambat ke tiga berkas sensor. Instruksi "ganti sebagian method" terlalu mudah salah tempel.
+- **Bagaimana kami menyadarinya**: panel Problems di VS Code menampilkan 28 masalah, dan `dart analyze` melaporkan bahwa method di `sensor_ph.dart` dan `sensor_suhu.dart` tidak meng-override method induk.
+- **Apa yang kami lakukan**: meminta isi lengkap `lib/alat_ukur.dart`, mengganti seluruh isi berkas, menjalankan ulang `dart analyze` sampai bersih, lalu baru commit dan push. Kami juga belajar tidak men-commit selama `dart analyze` belum bersih.
+
+### Kejadian 2
+
+- **Apa yang disarankan AI**: `analysis_options.yaml` bawaan `lints/recommended` dan fungsi `periksa()` buatan AI sendiri untuk berkas uji.
+- **Mengapa keliru atau kurang tepat**: ketentuan project meminta aturan lint dan pola `periksa()` dari Modul Praktikum 11, dan AI belum memiliki isi modul itu.
+- **Bagaimana kami menyadarinya**: dari pertanyaan apakah modul 11 sudah dikirim. Kami lalu mengunggah modulnya dan membandingkan dengan kode.
+- **Apa yang kami lakukan**: mengganti `analysis_options.yaml` dengan delapan aturan dari modul dan menulis ulang `periksa(bool kondisi, String nama)` sesuai Langkah 3 modul.
+
+### Kejadian 3
+
+- **Apa yang disarankan AI**: desain awal `AlatUkur.baca` yang menghitung kegagalan hanya dari exception biasa.
+- **Mengapa keliru atau kurang tepat**: alat yang terlalu lambat dan kena `timeout` tidak ikut dihitung dalam aturan "tiga kali gagal berturut-turut".
+- **Bagaimana kami menyadarinya**: bukan kelompok yang menemukannya. AI sendiri menyadarinya saat menyusun kode `LayananMonitoring`, lalu memberi tahu kami.
+- **Apa yang kami lakukan**: menambahkan parameter `batasWaktu` pada `baca`, dengan `timeout` yang ikut dihitung sebagai kegagalan, lalu menyesuaikan `LayananMonitoring`.
+
+### Kejadian 4
+
+- **Apa yang disarankan AI**: urutan langkah yang berlanjut ke berkas berikutnya setelah `dart analyze` bersih, tanpa memastikan `lib/tambak_exception.dart` sudah di-commit dan di-push.
+- **Mengapa keliru atau kurang tepat**: berkas itu hanya ada di laptop Tegas, padahal `alat_ukur.dart` dan `besaran.dart` mengimpornya.
+- **Bagaimana kami menyadarinya**: hasil `git pull` di laptop Vanes menampilkan delapan berkas dan tidak menyebut `tambak_exception.dart`.
+- **Apa yang kami lakukan**: Tegas menjalankan `git add`, `git commit`, dan `git push` untuk berkas itu, lalu Vanes `git pull` ulang.
+
+## C. Bagian yang Dikerjakan Tanpa AI
+
+| Bagian (berkas → kelas/method)                            | Anggota |
+| --------------------------------------------------------- | ------- |
+| Tidak ada bagian kode yang dikerjakan sepenuhnya tanpa AI | -       |
+
+Catatan kontribusi non-kode (bukan bagian kode): memilih arah proyek dan memutuskan memakai usulan aturan dan fitur (Tegas); mengatur repositori GitHub dan mengundang anggota (Tegas); menjalankan `dart analyze`, `dart format`, uji, dan perintah Git di laptop masing-masing (semua anggota).
+
+## Catatan Tambahan
+
+- Angka ambang kualitas air di `lib/komoditas.dart` (oksigen, pH, suhu udang dan bandeng) berasal dari contoh AI dan belum diverifikasi ke sumber. Akan diverifikasi dan dicatat sumbernya di README sebelum pengumpulan.
